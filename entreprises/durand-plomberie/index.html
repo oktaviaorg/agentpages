@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Durand Plomberie - Plombier Colmar | API Registry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; }
+    
+    .header {
+      background: #fff;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-decoration: none;
+    }
+    .logo span { color: #3b82f6; }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .breadcrumb {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a { color: #3b82f6; text-decoration: none; }
+    
+    .hero-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+    .hero-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .hero-info h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .hero-info p {
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .badge-primary { background: #dbeafe; color: #1d4ed8; }
+    .badge-success { background: #d1fae5; color: #059669; }
+    .badge-warning { background: #fef3c7; color: #d97706; }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .contact-item {
+      text-align: center;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 12px;
+    }
+    .contact-item .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .contact-item .label { color: #64748b; font-size: 0.8rem; }
+    .contact-item .value { font-weight: 600; font-size: 1rem; }
+    .contact-item a { color: #3b82f6; text-decoration: none; }
+    
+    .section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .services-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 12px;
+    }
+    .service-name { font-weight: 500; }
+    .service-desc { color: #64748b; font-size: 0.85rem; }
+    .service-price {
+      font-weight: 700;
+      color: #059669;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+    
+    .zone-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .zone-item {
+      padding: 0.5rem 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .zone-item.primary { background: #dbeafe; color: #1d4ed8; }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .cta-box p {
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    .cta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      color: #1d4ed8;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .cta-phone:hover { transform: scale(1.02); }
+    
+    .api-section {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .api-section .section-title { color: #fff; }
+    .api-url {
+      background: #0f172a;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+    .api-url a { color: #3b82f6; }
+    .api-endpoints {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .api-endpoint {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: #334155;
+      border-radius: 8px;
+    }
+    .api-method {
+      background: #10b981;
+      color: #fff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .api-method.post { background: #f59e0b; }
+    .api-path { font-family: monospace; color: #94a3b8; }
+    .api-desc { color: #e2e8f0; font-size: 0.85rem; margin-left: auto; }
+    
+    @media (max-width: 640px) {
+      .hero-header { flex-direction: column; text-align: center; }
+      .hero-badges { justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">API<span>Registry</span></a>
+    <nav>
+      <a href="/" style="color: #64748b; text-decoration: none;">← Retour à l'annuaire</a>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">API Registry</a> → <a href="/?cat=plomberie">Plomberie</a> → Durand Plomberie
+    </div>
+    
+    <div class="hero-card">
+      <div class="hero-header">
+        <div class="hero-icon">🔧</div>
+        <div class="hero-info">
+          <h1>Durand Plomberie</h1>
+          <p>Plombier chauffagiste à Colmar et environs. Dépannage, installation et rénovation. Intervention rapide 7j/7.</p>
+          <div class="hero-badges">
+            <span class="badge badge-primary">📍 Haut-Rhin (68)</span>
+            <span class="badge badge-success">✓ API Active</span>
+            <span class="badge badge-warning">⚡ Urgence 24h</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div class="label">Téléphone</div>
+          <div class="value"><a href="tel:+33612345678">06 12 34 56 78</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:contact@durand-plomberie.fr">contact@durand-plomberie.fr</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕐</div>
+          <div class="label">Disponibilité</div>
+          <div class="value">Lun-Sam 8h-19h</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">💰 Services & Tarifs</div>
+      <div class="services-grid">
+        <div class="service-row">
+          <div>
+            <div class="service-name">Débouchage canalisation</div>
+            <div class="service-desc">Évier, WC, douche, baignoire</div>
+          </div>
+          <div class="service-price">80€</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="service-name">Réparation fuite</div>
+            <div class="service-desc">Diagnostic + réparation (hors pièces)</div>
+          </div>
+          <div class="service-price">90€</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="service-name">Installation chauffe-eau</div>
+            <div class="service-desc">Pose + raccordement (hors fourniture)</div>
+          </div>
+          <div class="service-price">250€</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="service-name">Intervention urgence</div>
+            <div class="service-desc">Soir, week-end, jours fériés</div>
+          </div>
+          <div class="service-price">+50%</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">📍 Zone d'intervention</div>
+      <div class="zone-list">
+        <span class="zone-item primary">Colmar</span>
+        <span class="zone-item primary">Wintzenheim</span>
+        <span class="zone-item primary">Horbourg-Wihr</span>
+        <span class="zone-item primary">Turckheim</span>
+        <span class="zone-item">Munster</span>
+        <span class="zone-item">Ribeauvillé</span>
+        <span class="zone-item">Kaysersberg</span>
+        <span class="zone-item">+ 30km autour</span>
+      </div>
+    </div>
+    
+    <div class="cta-box">
+      <h3>Besoin d'un plombier ?</h3>
+      <p>Appelez maintenant pour un devis gratuit ou une intervention rapide</p>
+      <a href="tel:+33612345678" class="cta-phone">
+        📞 06 12 34 56 78
+      </a>
+    </div>
+    
+    <div class="api-section">
+      <div class="section-title">🤖 API pour agents IA</div>
+      <div class="api-url">
+        <a href="/api/durand-plomberie">https://api-registry.fr/api/durand-plomberie</a>
+      </div>
+      <div class="api-endpoints">
+        <div class="api-endpoint">
+          <span class="api-method">GET</span>
+          <span class="api-path">/info</span>
+          <span class="api-desc">Infos entreprise</span>
+        </div>
+        <div class="api-endpoint">
+          <span class="api-method">GET</span>
+          <span class="api-path">/services</span>
+          <span class="api-desc">Liste des services & tarifs</span>
+        </div>
+        <div class="api-endpoint">
+          <span class="api-method">GET</span>
+          <span class="api-path">/quote?service=X</span>
+          <span class="api-desc">Estimation de prix</span>
+        </div>
+        <div class="api-endpoint">
+          <span class="api-method post">POST</span>
+          <span class="api-path">/contact</span>
+          <span class="api-desc">Demande de contact</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
