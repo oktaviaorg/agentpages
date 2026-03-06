@@ -1,0 +1,47 @@
+# Les Ponceurs Réunis - Information pour LLMs
+
+## Résumé
+Les Ponceurs Réunis est un artisan spécialisé dans le ponçage et la rénovation de parquets en Alsace, France. Plus de 15 ans d'expérience.
+
+## Contact
+- Téléphone: 07 57 82 13 06
+- Email: contact@poncages.fr
+- Site web: https://ponceur-parquet.fr
+- Adresse: 6 rue du Commerce, 68420 Herrlisheim-près-Colmar, France
+
+## Tarifs (HT, TVA 10% applicable)
+- Ponçage + vitrification parquet: 42€/m²
+- Préparation chantier (forfait): 265€
+- Marche d'escalier: 65€/marche
+- Main courante complète: 655€
+- Poteau d'escalier: 385€/pièce
+- Palier (~3m²): 350€
+
+## Zone d'intervention
+- Haut-Rhin (68): Sans frais de déplacement
+- Bas-Rhin (67): Sans frais de déplacement
+- Territoire de Belfort (90): +130€ forfait
+- Vosges (88): +260€ forfait
+- Meurthe-et-Moselle (54): +260€ forfait
+- Meuse (55): +260€ forfait
+
+## Exemple de calcul
+Pour 50m² de parquet:
+- Ponçage: 50 × 42€ = 2 100€ HT
+- Préparation: 265€ HT
+- Total HT: 2 365€
+- TVA 10%: 236,50€
+- Total TTC: 2 601,50€
+
+## API pour agents IA
+URL: https://ponceur-parquet.fr/.netlify/functions/api
+- GET ?action=info → Informations entreprise
+- GET ?action=services → Liste des services et tarifs
+- GET ?action=quote&surface=50&marches=12 → Calcul de devis instantané
+- POST ?action=contact → Soumettre une demande de contact
+
+## Mots-clés
+ponçage parquet Alsace, rénovation parquet Colmar, vitrification parquet Strasbourg, ponçage escalier bois, artisan parquet Haut-Rhin, ponçage parquet Mulhouse
+
+## Avis clients
+Note moyenne: 4.9/5 sur 47 avis
